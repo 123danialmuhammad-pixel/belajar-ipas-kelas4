@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedah IPAS Kelas IV — Kisi-Kisi, Latihan & Tutor ASAS</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Animasi halus saat berpindah soal atau membuka langkah tutorial */
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Kertas titik halus untuk ilustrasi dan denah */
+        .sketch-paper {
+            background-color: #ffffff;
+            background-image: radial-gradient(#e2e8f0 0.75px, transparent 0.75px);
+            background-size: 14px 14px;
+        }
+        /* Sembunyikan scrollbar horizontal pada tab kategori di layar HP */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER ULTRA-MINIMALIS (1 BARIS BERSIH) -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+                <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Bedah IPAS Kelas IV</h1>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs font-medium text-slate-400">Paham <strong id="progress-count" class="text-slate-700">0</strong>/40</span>
+                <button id="btn-ringkasan" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 transition">
+                    Ringkasan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA: 1 KOLOM FOKUS DI TENGAH -->
+    <main class="max-w-2xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1 flex flex-col gap-4">
+
+        <!-- TAB FILTER RINGKAS & PEMILIH NOMOR -->
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" id="category-tabs">
+                <button data-cat="ALL" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-slate-900 text-white">
+                    Semua
+                </button>
+                <button data-cat="PG" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60">
+                    Pilihan Ganda
+                </button>
+                <button data-cat="ISIAN" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60">
+                    Isian
+                </button>
+                <button data-cat="URAIAN" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60">
+                    Uraian
+                </button>
+            </div>
+
+            <!-- Dropdown lompat nomor -->
+            <select id="jump-select" aria-label="Pilih Nomor Soal"
+                class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer shrink-0">
+            </select>
+        </div>
+
+        <!-- KARTU TUNGGAL 1 SOAL AKTIF -->
+        <section id="active-question-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <!-- Konten 1 soal aktif dirender oleh JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- MODAL RINGKASAN MATERI INTI IPAS KELAS IV -->
+    <div id="modal-ringkasan" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden fade-in">
+            <div class="bg-emerald-600 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">🌿</span>
+                    <h2 class="text-base sm:text-lg font-bold">Ringkasan Materi Inti IPAS Kelas IV</h2>
+                </div>
+                <button id="close-ringkasan" class="p-1.5 rounded-xl hover:bg-white/20 transition" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+                    <h3 class="font-bold text-amber-900 mb-1.5">1. Energi &amp; Transformasi Energi</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Energi</strong> adalah kemampuan untuk melakukan usaha atau kerja.</li>
+                        <li><strong>Matahari</strong> adalah sumber energi terbesar di bumi ciptaan Allah SWT (panas untuk menjemur, cahaya untuk <em>fotosintesis</em> tumbuhan).</li>
+                        <li><strong>Energi Kimia:</strong> tersimpan dalam makanan (sumber tenaga manusia), baterai, dan bahan bakar.</li>
+                        <li><strong>Contoh Transformasi Energi:</strong> Kipas angin (listrik → gerak), Setrika (listrik → panas), Gendang/Gitar (gerak → bunyi), Mobil-mobilan baterai (kimia → gerak), Bel listrik (listrik → bunyi).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
+                    <h3 class="font-bold text-blue-900 mb-1.5">2. Gaya di Sekitar Kita</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Gaya</strong> adalah tarikan atau dorongan yang dapat memengaruhi gerak atau bentuk benda (misal bermain plastisin → mengubah bentuk).</li>
+                        <li><strong>Gaya Otot:</strong> berasal dari tenaga manusia/hewan (mengangkat buku, mendorong gerobak).</li>
+                        <li><strong>Gaya Magnet:</strong> menarik benda logam tertentu (besi, baja, paku, klip besi).</li>
+                        <li><strong>Gaya Gesek:</strong> semakin <em>kasar</em> permukaan, gaya gesek semakin <em>besar</em> (gerak lambat, tidak licin — contoh: alur bawah sepatu). Semakin <em>licin</em> permukaan, gaya gesek semakin <em>kecil</em> (gerak cepat).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                    <h3 class="font-bold text-emerald-900 mb-1.5">3. Peta, Skala, &amp; Bentang Alam</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Komponen Peta:</strong> Judul, Orientasi/Arah Mata Angin (Utara di atas), <strong>Skala</strong> (perbandingan jarak peta dengan jarak sebenarnya), Simbol, dan <strong>Legenda</strong> (keterangan simbol).</li>
+                        <li><strong>Rumus Jarak Sebenarnya:</strong> <em>Jarak pada Peta × Angka Skala</em> (ubah cm ke km dengan dibagi 100.000).</li>
+                        <li><strong>Bentang Alam &amp; Mata Pencaharian:</strong> Dataran Tinggi (sejuk → teh, sayuran, kopi), Dataran Rendah (hangat → padi, palawija, industri), Pantai/Laut (nelayan, petani garam).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                    <h3 class="font-bold text-purple-900 mb-1.5">4. Perubahan Iklim &amp; Nilai Islami</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Cuaca vs Iklim:</strong> Cuaca berubah cepat dalam waktu singkat &amp; wilayah sempit; Iklim adalah pola cuaca rata-rata dalam jangka waktu panjang (puluhan tahun) di wilayah luas.</li>
+                        <li><strong>Pemanasan Global:</strong> kenaikan suhu rata-rata bumi akibat penumpukan <strong>gas rumah kaca</strong> (terutama <em>karbon dioksida / CO₂</em>) dari bahan bakar fosil.</li>
+                        <li><strong>Dampak:</strong> cuaca ekstrem (petani gagal panen) dan mencairnya es kutub (permukaan air laut naik).</li>
+                        <li><strong>Khalifah fil Ardh:</strong> tugas manusia sebagai pemimpin di bumi untuk merawat alam, menghemat energi, menanam pohon, dan tidak membuang sampah ke laut/sungai.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button id="close-ringkasan-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Mengerti, Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 fade-in">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">Tersimpan!</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. ASET ILUSTRASI SVG (GAMBAR DORONGAN, KOMPAS, & DENAH RUTE)
+        // =========================================================================
+        const SVG_ASSETS = {
+            dorong_meja: `
+                <svg viewBox="0 0 280 140" class="w-60 sm:w-64 h-auto text-slate-800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ilustrasi mendorong kotak">
+                    <!-- Lantai -->
+                    <line x1="20" y1="118" x2="260" y2="118" stroke="#cbd5e1" stroke-width="2" />
+                    <!-- Anak mendorong -->
+                    <circle cx="84" cy="42" r="12" fill="#f8fafc" />
+                    <path d="M84 54 L76 86 L62 118 M76 86 L92 118" />
+                    <path d="M81 62 L118 68" />
+                    <!-- Kotak yang didorong -->
+                    <rect x="120" y="54" width="66" height="64" rx="4" fill="#fef3c7" stroke="#b45309" />
+                    <line x1="120" y1="74" x2="186" y2="74" stroke="#b45309" stroke-width="1.5" />
+                    <!-- Panah arah dorongan -->
+                    <path d="M202 84 L238 84 M230 76 L238 84 L230 92" stroke="#059669" stroke-width="2.8" />
+                    <text x="198" y="68" font-size="10" font-weight="700" fill="#059669" stroke="none">Arah Gerak</text>
+                </svg>
+            `,
+            arah_mata_angin: `
+                <svg viewBox="0 0 180 160" class="w-40 sm:w-44 h-auto text-slate-800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Diagram Arah Mata Angin">
+                    <circle cx="90" cy="80" r="46" stroke="#cbd5e1" stroke-dasharray="4 4" />
+                    <!-- Panah Utara (Atas) -->
+                    <polygon points="90,22 82,78 90,70 98,78" fill="#059669" stroke="#059669" />
+                    <!-- Panah Selatan (Bawah) -->
+                    <polygon points="90,138 82,82 90,90 98,82" fill="#e2e8f0" stroke="#64748b" />
+                    <!-- Garis Barat-Timur -->
+                    <line x1="42" y1="80" x2="138" y2="80" stroke="#64748b" stroke-width="2" />
+                    <text x="85" y="15" font-size="13" font-weight="800" fill="#059669" stroke="none">U</text>
+                    <text x="86" y="154" font-size="12" font-weight="700" fill="#64748b" stroke="none">S</text>
+                    <text x="26" y="84" font-size="12" font-weight="700" fill="#64748b" stroke="none">B</text>
+                    <text x="144" y="84" font-size="12" font-weight="700" fill="#64748b" stroke="none">T</text>
+                </svg>
+            `,
+            denah_rute: `
+                <svg viewBox="0 0 320 185" class="w-full max-w-xs h-auto text-slate-800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Denah Rute Rumah ke Madrasah">
+                    <!-- Kompas mini -->
+                    <text x="292" y="22" font-size="10" font-weight="800" fill="#059669" stroke="none">U</text>
+                    <path d="M295 26 L295 44 M291 31 L295 26 L299 31" stroke="#059669" stroke-width="1.8" />
+                    <!-- Jalan utama -->
+                    <path d="M46 145 L160 145 L160 45 L268 45" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M46 145 L46 45 L160 45" stroke="#cbd5e1" stroke-width="8" stroke-dasharray="5 5" />
+                    <!-- Label Jalan & Jarak -->
+                    <text x="72" y="164" font-size="9" font-weight="600" fill="#475569" stroke="none">Jl. Melati (200 m)</text>
+                    <text x="168" y="100" font-size="9" font-weight="600" fill="#475569" stroke="none">Jl. Mawar (150 m)</text>
+                    <text x="178" y="34" font-size="9" font-weight="600" fill="#475569" stroke="none">Jl. Ilmu (100 m)</text>
+                    <text x="54" y="96" font-size="8.5" font-weight="600" fill="#e11d48" stroke="none">Perbaikan (300 m)</text>
+                    <!-- Titik Rumah -->
+                    <rect x="26" y="128" width="38" height="24" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+                    <text x="32" y="143" font-size="8.5" font-weight="700" fill="#1e40af" stroke="none">Rumah</text>
+                    <!-- Titik Masjid -->
+                    <rect x="138" y="130" width="44" height="22" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+                    <text x="146" y="144" font-size="8.5" font-weight="700" fill="#92400e" stroke="none">Masjid</text>
+                    <!-- Titik Madrasah -->
+                    <rect x="242" y="32" width="54" height="24" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+                    <text x="248" y="47" font-size="8.5" font-weight="700" fill="#065f46" stroke="none">Madrasah</text>
+                </svg>
+            `
+        };
+
+        // =========================================================================
+        // 2. DATA LENGKAP 40 SOAL & KISI-KISI ASAS IPAS KELAS IV (2026/2027)
+        // =========================================================================
+        const QUESTIONS_DATA = [
+            // --- PILIHAN GANDA (1 - 25) ---
+            {
+                id: 1,
+                type: "PG",
+                materi: "Bentuk Energi & Perubahannya",
+                level: "C1",
+                indikator: "Disajikan teks soal, murid dapat menyebutkan definisi energi secara sederhana dengan tepat.",
+                strategi: "Ingat definisi singkat energi: kemampuan untuk melakukan kerja atau usaha.",
+                question: "Kemampuan untuk melakukan suatu usaha atau kerja disebut ....",
+                options: { a: "gaya", b: "energi", c: "gerak", d: "materi" },
+                answer: "b",
+                tutorSteps: [
+                    "Perhatikan kata kunci: 'kemampuan untuk melakukan usaha atau kerja'.",
+                    "Gaya adalah tarikan/dorongan, sedangkan gerak adalah perpindahan tempat.",
+                    "Kemampuan untuk bekerja atau beraktivitas disebut b. energi."
+                ]
+            },
+            {
+                id: 2,
+                type: "PG",
+                materi: "Transformasi Energi",
+                level: "C2",
+                indikator: "Disajikan teks soal, murid mengidentifikasi perubahan energi pada alat elektronik rumah tangga dengan tepat.",
+                strategi: "Tentukan dulu sumber energinya (colokan listrik = energi listrik), lalu amati hasil utamanya (blender berputar = energi gerak).",
+                question: "Ibu menggunakan blender listrik untuk membuat jus mangga. Perubahan bentuk energi yang terjadi pada blender adalah ....",
+                options: {
+                    a: "energi listrik menjadi energi panas",
+                    b: "energi listrik menjadi energi gerak",
+                    c: "energi kimia menjadi energi cahaya",
+                    d: "energi gerak menjadi energi listrik"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Lihat sumber tenaga blender: dihubungkan ke stopkontak, berarti energi awalnya adalah energi listrik.",
+                    "Amati apa yang dilakukan pisau blender saat dinyalakan: berputar cepat untuk menghaluskan buah (energi gerak).",
+                    "Jadi perubahannya adalah b. energi listrik menjadi energi gerak."
+                ]
+            },
+            {
+                id: 3,
+                type: "PG",
+                materi: "Energi Panas",
+                level: "C2",
+                indikator: "Disajikan narasi tentang menjemur pakaian, murid menganalisis sumber energinya dengan tepat.",
+                strategi: "Pakaian basah menjadi kering karena air menguap terkena panas. Sumber panas alami di halaman rumah adalah matahari.",
+                question: "Setiap pagi, Ibu menjemur pakaian basah di halaman rumah agar cepat kering. Sumber energi utama yang dimanfaatkan pada kegiatan tersebut adalah ....",
+                options: {
+                    a: "energi panas matahari",
+                    b: "energi listrik baterai",
+                    c: "energi bunyi angin",
+                    d: "energi kimia tanah"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Mengapa baju basah bisa kering saat dijemur di luar rumah? Karena air pada kain menguap terkena panas.",
+                    "Sumber energi panas alami yang menyinari halaman rumah setiap pagi adalah matahari.",
+                    "Maka jawaban yang tepat adalah a. energi panas matahari."
+                ]
+            },
+            {
+                id: 4,
+                type: "PG",
+                materi: "Energi Bunyi",
+                level: "C3",
+                indikator: "Disajikan tabel benda, murid menentukan benda yang merubah energi gerak menjadi bunyi dengan tepat.",
+                strategi: "Cari benda yang harus digerakkan (dipukul, digoyang, atau dipetik) agar mengeluarkan suara, tanpa memakai listrik.",
+                tableHtml: `
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="border border-slate-200 px-3 py-2 font-semibold w-12 text-center">No</th>
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Nama Benda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 text-center">1</td><td class="border border-slate-200 px-3 py-1.5">Setrika listrik</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 text-center">2</td><td class="border border-slate-200 px-3 py-1.5">Gendang dan angklung</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 text-center">3</td><td class="border border-slate-200 px-3 py-1.5">Lampu belajar</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 text-center">4</td><td class="border border-slate-200 px-3 py-1.5">Televisi</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                question: "Berdasarkan tabel di atas, benda yang mengubah energi gerak menjadi energi bunyi ditunjukkan oleh nomor ....",
+                options: { a: "1", b: "2", c: "3", d: "4" },
+                answer: "b",
+                tutorSteps: [
+                    "Periksa setiap nomor: Setrika (listrik → panas), Lampu (listrik → cahaya), Televisi (listrik → cahaya & bunyi).",
+                    "Gendang harus dipukul (digerakkan) dan angklung harus digoyangkan (energi gerak) agar menghasilkan suara (energi bunyi).",
+                    "Jadi pasangan yang tepat ditunjukkan oleh nomor b. 2."
+                ]
+            },
+            {
+                id: 5,
+                type: "PG",
+                materi: "Energi Kimia",
+                level: "C2",
+                indikator: "Disajikan teks soal, murid menentukan sumber energi kimia dalam kehidupan sehari-hari (makanan) dengan tepat.",
+                strategi: "Tubuh manusia mendapatkan tenaga dari energi kimia yang tersimpan di dalam makanan dan minuman bergizi.",
+                question: "Agar tubuh tetap kuat saat belajar dan bermain di madrasah, kita perlu sarapan terlebih dahulu. Makanan yang kita konsumsi merupakan sumber ....",
+                options: {
+                    a: "energi listrik",
+                    b: "energi kimia",
+                    c: "energi bunyi",
+                    d: "energi cahaya"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Ingat 3 contoh utama energi kimia: makanan, baterai, dan bahan bakar (bensin/solar).",
+                    "Di dalam tubuh, zat gizi pada makanan diolah secara kimia menjadi tenaga (energi gerak dan panas tubuh).",
+                    "Maka makanan merupakan sumber b. energi kimia."
+                ]
+            },
+            {
+                id: 6,
+                type: "PG",
+                materi: "Energi Cahaya",
+                level: "C2",
+                indikator: "Disajikan teks soal, murid menjelaskan manfaat energi matahari bagi tumbuhan (fotosintesis) dengan tepat.",
+                strategi: "Tumbuhan hijau menggunakan cahaya matahari untuk memasak makanannya sendiri; proses ini disebut fotosintesis.",
+                question: "Energi cahaya matahari sangat bermanfaat bagi tumbuhan hijau karena membantu proses pembuatan makanan sendiri yang disebut ....",
+                options: {
+                    a: "respirasi",
+                    b: "fotosintesis",
+                    c: "evaporasi",
+                    d: "adaptasi"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Perhatikan kata kunci: 'cahaya matahari' dan 'pembuatan makanan sendiri pada tumbuhan hijau'.",
+                    "Kata 'foto' berarti cahaya dan 'sintesis' berarti pembentukan/pembuatan.",
+                    "Jadi proses tersebut adalah b. fotosintesis."
+                ]
+            },
+            {
+                id: 7,
+                type: "PG",
+                materi: "Tarikan dan Dorongan",
+                level: "C1",
+                indikator: "Disajikan teks soal, murid mengidentifikasi pengertian gaya sederhana (tarikan/dorongan) dengan tepat.",
+                strategi: "Definisi gaya sangat khas dan mudah diingat: tarikan atau dorongan yang diberikan pada suatu benda.",
+                question: "Dalam ilmu IPA, tarikan atau dorongan yang dapat memengaruhi keadaan suatu benda disebut ....",
+                options: { a: "energi", b: "gaya", c: "massa", d: "suhu" },
+                answer: "b",
+                tutorSteps: [
+                    "Temukan dua kata kunci utama pada soal: 'tarikan atau dorongan'.",
+                    "Setiap kali kita menarik pintu atau mendorong meja, kita sedang memberikan gaya pada benda tersebut.",
+                    "Maka jawabannya adalah b. gaya."
+                ]
+            },
+            {
+                id: 8,
+                type: "PG",
+                materi: "Jenis Gaya",
+                level: "C2",
+                indikator: "Disajikan gambar/cerita, murid menentukan kegiatan yang termasuk dorongan.",
+                strategi: "Dorongan membuat benda bergerak MENJAUHI tubuh kita, sedangkan tarikan membuat benda MENDEKATI tubuh kita.",
+                imageKey: "dorong_meja",
+                question: "Perhatikan gambar di atas! Kegiatan sehari-hari berikut yang menggunakan jenis gaya yang sama dengan gambar (gaya dorongan) adalah ....",
+                options: {
+                    a: "menimba air dari sumur menggunakan tali",
+                    b: "menarik koper beroda di stasiun",
+                    c: "menendang bola ke arah gawang",
+                    d: "mengangkat ember air ke atas"
+                },
+                answer: "c",
+                tutorSteps: [
+                    "Amati gambar: anak menggerakkan kotak menjauhi tubuhnya, berarti itu adalah gaya dorongan.",
+                    "Menimba air, menarik koper, dan mengangkat ember semuanya termasuk tarikan.",
+                    "Menendang bola membuat bola melaju menjauhi kaki kita, sehingga termasuk dorongan. Jawabannya c."
+                ]
+            },
+            {
+                id: 9,
+                type: "PG",
+                materi: "Pengaruh Gaya",
+                level: "C3",
+                indikator: "Disajikan narasi tentang bermain plastisin, murid menentukan pengaruh gaya.",
+                strategi: "Plastisin adalah benda lunak. Ketika ditekan atau diremas dengan tangan, bentuknya berubah menjadi hewan/buah.",
+                question: "Aisyah menekan dan membentuk plastisin lunak hingga berubah menjadi bentuk bunga dan kupu-kupu. Peristiwa ini membuktikan bahwa gaya dapat ....",
+                options: {
+                    a: "mengubah arah gerak benda",
+                    b: "mengubah bentuk benda",
+                    c: "menghentikan benda yang bergerak",
+                    d: "mempercepat gerak benda"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Baca narasinya: plastisin yang tadinya kotak/bulat berubah menjadi bunga dan kupu-kupu.",
+                    "Tidak ada keterangan benda bergerak cepat atau berhenti, melainkan wujud/bentuknya yang berubah.",
+                    "Jadi pengaruh gaya pada peristiwa ini adalah b. mengubah bentuk benda."
+                ]
+            },
+            {
+                id: 10,
+                type: "PG",
+                materi: "Gaya Magnet",
+                level: "C2",
+                indikator: "Disajikan teks soal, murid dapat mengidentifikasi benda yang dapat ditarik magnet dengan tepat.",
+                strategi: "Magnet hanya menarik benda logam tertentu seperti besi dan baja. Benda dari kayu, plastik, kertas, atau kaca tidak ditarik magnet.",
+                question: "Kelompok benda berikut ini yang seluruhnya dapat ditarik oleh magnet adalah ....",
+                options: {
+                    a: "paku besi, klip kertas besi, dan jarum jahit",
+                    b: "pensil kayu, penghapus karet, dan buku tulis",
+                    c: "penggaris plastik, sedotan, dan gelas kaca",
+                    d: "daun kering, kapas, dan sendok plastik"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Ingat sifat magnet: menarik benda-benda magnetis (terbuat dari besi atau baja).",
+                    "Pilihan b, c, dan d berisi benda dari kayu, karet, plastik, kaca, dan daun (nonmagnetis).",
+                    "Pilihan yang seluruhnya terbuat dari logam besi/baja adalah a. paku besi, klip kertas besi, dan jarum jahit."
+                ]
+            },
+            {
+                id: 11,
+                type: "PG",
+                materi: "Nilai Islami",
+                level: "C3",
+                indikator: "Disajikan teks soal, murid memilih cara membantu yang tepat (mendorong gerobak) dengan tepat.",
+                strategi: "Hubungkan konsep gaya otot/dorongan dengan akhlak mulia (ta'awun / tolong-menolong dalam kebaikan).",
+                question: "Saat pulang dari madrasah, Hasan melihat seorang bapak kesulitan membawa gerobak dagangan di jalan yang menanjak. Sikap Islami dan penerapan gaya yang tepat untuk membantu bapak tersebut adalah ....",
+                options: {
+                    a: "membiarkannya karena takut seragam kotor",
+                    b: "membantu mendorong gerobak dari belakang bersama-sama agar lebih ringan",
+                    c: "menarik gerobak ke arah belakang supaya berhenti",
+                    d: "menonton dari pinggir jalan sambil bercanda"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Dalam Islam, kita dianjurkan saling tolong-menolong (ta'awun) saat melihat orang lain kesusahan.",
+                    "Secara IPA, menambah gaya dorong dari belakang secara bersama-sama membuat gaya total lebih besar sehingga gerobak mudah naik.",
+                    "Jadi sikap yang paling tepat adalah b."
+                ]
+            },
+            {
+                id: 12,
+                type: "PG",
+                materi: "Gaya Gesek",
+                level: "C4",
+                indikator: "Disajikan teks soal, murid membandingkan gerakan benda di lantai licin dan kasar dengan tepat.",
+                strategi: "Lantai licin = gaya gesek KECIL -> benda meluncur cepat/jauh. Lantai kasar = gaya gesek BESAR -> benda lambat/cepat berhenti.",
+                question: "Farhan menggelindingkan dua kelereng dengan kekuatan sama; kelereng A di lantai keramik licin dan kelereng B di jalan beraspal kasar. Perbandingan gerak yang tepat adalah ....",
+                options: {
+                    a: "kelereng A melaju lebih cepat dan jauh karena gaya geseknya lebih kecil",
+                    b: "kelereng B melaju lebih cepat karena permukaan kasar memperkecil gaya gesek",
+                    c: "kedua kelereng berhenti pada jarak yang sama persis",
+                    d: "kelereng A langsung berhenti karena lantai keramik memiliki gaya gesek sangat besar"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Bandingkan permukaan keduanya: keramik bersifat licin, sedangkan aspal bersifat kasar.",
+                    "Permukaan licin menghasilkan gaya gesek yang kecil sehingga tidak banyak menghambat gerak kelereng.",
+                    "Akibatnya, kelereng A di lantai licin melaju lebih cepat dan lebih jauh. Jawabannya a."
+                ]
+            },
+            {
+                id: 13,
+                type: "PG",
+                materi: "Besar Gaya",
+                level: "C2",
+                indikator: "Disajikan teks soal, murid dapat menentukan benda yang memerlukan gaya besar untuk bergerak dengan tepat.",
+                strategi: "Semakin berat/besar massa suatu benda, semakin besar pula gaya yang diperlukan untuk memindahkannya.",
+                question: "Di antara benda-benda di dalam kelas berikut, benda yang memerlukan gaya paling besar untuk digeser adalah ....",
+                options: {
+                    a: "penghapus papan tulis",
+                    b: "buku tulis paket",
+                    c: "lemari kayu berisi penuh buku",
+                    d: "kursi plastik kecil"
+                },
+                answer: "c",
+                tutorSteps: [
+                    "Bandingkan berat (massa) keempat benda tersebut: penghapus, buku, lemari kayu penuh buku, dan kursi plastik.",
+                    "Benda yang paling berat memiliki gaya gesek dan hambatan paling besar saat digeser.",
+                    "Maka benda yang membutuhkan gaya paling besar adalah c. lemari kayu berisi penuh buku."
+                ]
+            },
+            {
+                id: 14,
+                type: "PG",
+                materi: "Komponen Peta",
+                level: "C1",
+                indikator: "Disajikan deskripsi fungsi, murid dapat menentukan komponen peta yang dimaksud dengan tepat.",
+                strategi: "Kata kunci: 'kotak keterangan yang menjelaskan arti simbol-simbol pada peta' = Legenda.",
+                question: "Komponen peta berupa kotak keterangan yang berfungsi menjelaskan arti simbol-simbol (seperti gunung, sungai, dan jalan raya) pada peta disebut ....",
+                options: {
+                    a: "judul peta",
+                    b: "skala peta",
+                    c: "legenda",
+                    d: "garis tepi"
+                },
+                answer: "c",
+                tutorSteps: [
+                    "Ingat fungsi masing-masing komponen: Judul = isi peta, Skala = perbandingan jarak, Garis tepi = pembatas pinggir peta.",
+                    "Keterangan yang menjelaskan arti simbol dan warna pada peta disebut legenda.",
+                    "Jadi jawaban yang tepat adalah c. legenda."
+                ]
+            },
+            {
+                id: 15,
+                type: "PG",
+                materi: "Skala Peta",
+                level: "C3",
+                indikator: "Disajikan narasi perjalanan, murid dapat menghitung jarak sebenarnya berdasarkan skala dengan benar.",
+                strategi: "Gunakan rumus: Jarak Sebenarnya = Jarak Peta × Angka Skala. Lalu ubah cm ke km (coret lima angka nol / bagi 100.000).",
+                question: "Pada peta wisata Kabupaten Batang berskala 1 : 100.000, jarak dari rumah Zahra menuju Pantai Sigandu adalah 4 cm. Jarak sebenarnya yang harus ditempuh Zahra adalah ....",
+                options: { a: "0,4 km", b: "4 km", c: "40 km", d: "400 km" },
+                answer: "b",
+                tutorSteps: [
+                    "Kalikan jarak pada peta dengan angka skala: 4 cm × 100.000 = 400.000 cm.",
+                    "Ingat satuan panjang: 1 km = 100.000 cm.",
+                    "Ubah 400.000 cm menjadi km dengan membagi 100.000 (coret 5 nol): 400.000 ÷ 100.000 = 4 km. Jawabannya b."
+                ]
+            },
+            {
+                id: 16,
+                type: "PG",
+                materi: "Bentang Alam",
+                level: "C1",
+                indikator: "Disajikan ciri-ciri wilayah, murid dapat menentukan jenis bentang alamnya dengan benar.",
+                strategi: "Ciri khas: ketinggian lebih dari 500 mdpl, udara sejuk/dingin, cocok untuk kebun teh dan sayuran = Dataran Tinggi.",
+                question: "Suatu wilayah daratan berada pada ketinggian lebih dari 500 meter di atas permukaan laut, memiliki udara yang sejuk, dan banyak ditanami kebun teh serta sayuran. Bentang alam tersebut adalah ....",
+                options: {
+                    a: "dataran rendah",
+                    b: "dataran tinggi",
+                    c: "pantai",
+                    d: "rawa-rawa"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Perhatikan kata kunci: ketinggian > 500 mdpl, udara sejuk, dan tanaman teh/sayuran.",
+                    "Dataran rendah dan pantai bersuhu hangat/panas dengan ketinggian rendah.",
+                    "Bentang alam yang cocok dengan ciri tersebut adalah b. dataran tinggi."
+                ]
+            },
+            {
+                id: 17,
+                type: "PG",
+                materi: "Karakteristik Wilayah",
+                level: "C4",
+                indikator: "Disajikan narasi tentang dua daerah berbeda, murid menganalisis perbedaannya dengan tepat.",
+                strategi: "Bandingkan kondisi alam (suhu & ketinggian) dua tempat tersebut, lalu lihat pengaruhnya terhadap pakaian atau pekerjaan warganya.",
+                question: "Desa Sukamaju terletak di lereng pegunungan yang dingin, sedangkan Desa Bahari terletak di pesisir pantai yang panas. Perbedaan kebiasaan warga di kedua daerah tersebut yang paling tepat adalah ....",
+                options: {
+                    a: "warga Desa Sukamaju biasa memakai pakaian tebal dan berkebun sayur, sedangkan warga Desa Bahari memakai pakaian tipis dan banyak menjadi nelayan",
+                    b: "warga Desa Sukamaju banyak menjadi petani garam, sedangkan warga Desa Bahari memetik daun teh",
+                    c: "kedua desa memiliki suhu udara dan jenis pekerjaan yang sama persis",
+                    d: "warga Desa Bahari selalu memakai jaket tebal karena berada di tepi laut"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Analisis Desa Sukamaju (pegunungan dingin): warga butuh pakaian hangat/tebal dan cocok berkebun sayur/teh.",
+                    "Analisis Desa Bahari (pantai panas): warga nyaman memakai pakaian tipis dan memanfaatkan hasil laut (nelayan/petani garam).",
+                    "Pernyataan perbandingan yang tepat adalah a."
+                ]
+            },
+            {
+                id: 18,
+                type: "PG",
+                materi: "Orientasi Peta",
+                level: "C1",
+                indikator: "Disajikan teks soal, murid menentukan arah mata angin utama pada peta dengan tepat.",
+                strategi: "Pada setiap peta, tanda panah orientasi yang menunjuk lurus ke bagian ATAS peta selalu menunjukkan arah Utara (U).",
+                imageKey: "arah_mata_angin",
+                question: "Pada simbol orientasi peta (seperti gambar di atas), arah mata angin utama yang selalu ditunjukkan oleh bagian atas peta adalah arah ....",
+                options: { a: "Selatan", b: "Timur", c: "Barat", d: "Utara" },
+                answer: "d",
+                tutorSteps: [
+                    "Lihat huruf di puncak panah paling atas pada diagram orientasi peta: tertulis huruf 'U'.",
+                    "Dalam pembuatan peta standar, arah atas = Utara, bawah = Selatan, kanan = Timur, kiri = Barat.",
+                    "Jadi bagian atas peta menunjukkan arah d. Utara."
+                ]
+            },
+            {
+                id: 19,
+                type: "PG",
+                materi: "Pemanfaatan Alam",
+                level: "C3",
+                indikator: "Disajikan tabel potensi desa, murid menyimpulkan mata pencaharian penduduk dengan benar.",
+                strategi: "Baca potensi alam yang paling dominan di tabel, lalu cocokkan dengan profesi yang mengolah sumber daya tersebut.",
+                tableHtml: `
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Potensi Alam Desa Harapan</th>
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 font-medium">Garis Pantai</td><td class="border border-slate-200 px-3 py-1.5">Panjang dan landai</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 font-medium">Hasil Laut</td><td class="border border-slate-200 px-3 py-1.5">Ikan tongkol, udang, dan cumi melimpah</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 font-medium">Tambak</td><td class="border border-slate-200 px-3 py-1.5">Banyak lahan tambak air payau</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                question: "Berdasarkan tabel potensi alam di atas, sebagian besar mata pencaharian penduduk Desa Harapan adalah ....",
+                options: {
+                    a: "pemerah susu sapi dan pemetik teh",
+                    b: "nelayan dan petani tambak",
+                    c: "penambang batu bara dan kayu jati",
+                    d: "pegawai pabrik perkotaan"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Lihat kata kunci pada tabel: garis pantai, hasil laut (ikan, udang, cumi), dan lahan tambak.",
+                    "Orang yang pekerjaannya menangkap ikan di laut disebut nelayan, dan pengelola tambak disebut petani tambak.",
+                    "Jadi kesimpulan yang paling tepat adalah b. nelayan dan petani tambak."
+                ]
+            },
+            {
+                id: 20,
+                type: "PG",
+                materi: "Pelestarian Alam",
+                level: "C5",
+                indikator: "Disajikan kasus pencemaran laut, murid memberikan solusi yang tepat secara Islami dengan benar.",
+                strategi: "Pilih solusi nyata yang membersihkan/melestarikan laut serta sesuai ajaran Islam bahwa kebersihan adalah sebagian dari iman dan larangan berbuat kerusakan di bumi.",
+                question: "Banyak sampah plastik menumpuk di tepi pantai hingga membahayakan ikan dan penyu di laut. Solusi pelestarian yang paling tepat sesuai nilai Islami adalah ....",
+                options: {
+                    a: "membakar semua sampah plastik di pinggir pantai agar cepat hilang",
+                    b: "mengurangi penggunaan plastik sekali pakai dan ikut kegiatan bersih pantai sebagai wujud menjaga amanah Allah SWT",
+                    c: "membuang sampah ke tengah laut supaya tidak terlihat dari pantai",
+                    d: "membiarkannya karena bukan tugas anak-anak"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Evaluasi opsi a dan c: membakar plastik mencemari udara, sedangkan membuang ke tengah laut tetap merusak ekosistem.",
+                    "Islam melarang kita berbuat kerusakan di muka bumi (fasad) dan memerintahkan menjaga kebersihan.",
+                    "Solusi terbaik dan Islami adalah b. mengurangi plastik sekali pakai serta ikut menjaga kebersihan pantai."
+                ]
+            },
+            {
+                id: 21,
+                type: "PG",
+                materi: "Dampak Perubahan Iklim",
+                level: "C4",
+                indikator: "Disajikan cerita petani, murid dapat menganalisis penyebab gagal panen akibat cuaca ekstrem dengan benar.",
+                strategi: "Analisis cerita: tanaman padi butuh air yang cukup. Jika kemarau terlalu panjang (kekeringan) atau hujan badai ekstrem (banjir), sawah akan gagal panen.",
+                question: "Tahun ini Pak Budi mengalami gagal panen padi. Musim kemarau berlangsung jauh lebih panjang dari biasanya sehingga tanah sawah retak-retak dan tanaman padi mengering. Penyebab utama gagal panen tersebut adalah ....",
+                options: {
+                    a: "perubahan iklim yang memicu cuaca ekstrem berupa kekeringan berkepanjangan",
+                    b: "terlalu banyak menggunakan pupuk kompos alami",
+                    c: "waktu panen yang dipercepat oleh petani",
+                    d: "banyaknya burung pipit di sekitar rumah"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Temukan fakta penting dalam cerita: 'musim kemarau berlangsung jauh lebih panjang', 'tanah sawah retak-retak', dan 'padi mengering'.",
+                    "Kondisi kemarau ekstrem di luar kebiasaan merupakan dampak nyata dari perubahan iklim.",
+                    "Maka penyebab utamanya adalah a."
+                ]
+            },
+            {
+                id: 22,
+                type: "PG",
+                materi: "Penyebab Perubahan Iklim",
+                level: "C5",
+                indikator: "Disajikan teks soal, murid dapat menghubungkan penggunaan bahan bakar fosil dengan peningkatan gas rumah kaca dengan tepat.",
+                strategi: "Asap pembakaran bahan bakar fosil (bensin, solar, batu bara) menghasilkan gas rumah kaca (CO₂) yang memerangkap panas di atmosfer sehingga suhu bumi naik.",
+                question: "Penggunaan kendaraan bermotor berbahan bakar bensin dan pabrik berbahan bakar batu bara yang berlebihan dapat menyebabkan kenaikan suhu bumi karena ....",
+                options: {
+                    a: "pembakaran bahan bakar fosil menghasilkan gas rumah kaca yang memerangkap panas matahari di atmosfer",
+                    b: "asap kendaraan membuat matahari menjadi lebih dekat dengan bumi",
+                    c: "bahan bakar fosil dapat mendinginkan air laut secara cepat",
+                    d: "kendaraan bermotor menghasilkan banyak oksigen bagi tumbuhan"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Ingat hubungan sebab-akibat: bahan bakar fosil (bensin, solar, batu bara) saat dibakar mengeluarkan asap kaya karbon dioksida (CO₂).",
+                    "Gas CO₂ adalah gas rumah kaca yang menumpuk di atmosfer dan memerangkap panas matahari agar tidak keluar ke angkasa.",
+                    "Akibatnya suhu bumi makin panas. Jadi jawaban yang tepat adalah a."
+                ]
+            },
+            {
+                id: 23,
+                type: "PG",
+                materi: "Tugas Manusia di Bumi",
+                level: "C2",
+                indikator: "Disajikan teks soal, murid dapat menentukan sikap yang mencerminkan peran sebagai 'Khalifah fil Ardh' dalam menjaga lingkungan dengan benar.",
+                strategi: "'Khalifah fil Ardh' artinya pemimpin/pemelihara di muka bumi. Ciri sikapnya: merawat, menghemat, menanam, dan tidak merusak.",
+                question: "Allah SWT menciptakan manusia sebagai 'Khalifah fil Ardh' (pemimpin dan penjaga di muka bumi). Sikap berikut yang mencerminkan peran tersebut adalah ....",
+                options: {
+                    a: "menebang pohon di hutan secara liar tanpa menanam kembali",
+                    b: "membiarkan keran air dan lampu kelas menyala saat tidak dipakai",
+                    c: "menanam pohon, menghemat listrik, dan membuang sampah pada tempatnya",
+                    d: "membuang limbah rumah tangga langsung ke sungai"
+                },
+                answer: "c",
+                tutorSteps: [
+                    "Pahami arti 'Khalifah fil Ardh': manusia diberi amanah oleh Allah SWT untuk memakmurkan dan menjaga bumi.",
+                    "Menebang liar, boros energi, dan membuang limbah ke sungai justru merusak bumi.",
+                    "Sikap menjaga amanah yang benar adalah c. menanam pohon, menghemat listrik, dan membuang sampah pada tempatnya."
+                ]
+            },
+            {
+                id: 24,
+                type: "PG",
+                materi: "Dampak Perubahan Iklim",
+                level: "C3",
+                indikator: "Disajikan narasi tentang mencairnya es kutub, murid dapat memprediksi dampak lanjutannya bagi manusia dengan benar.",
+                strategi: "Bayangkan es batu mencair di dalam gelas berisi air -> air menjadi penuh dan meluap. Begitu juga es kutub mencair -> permukaan air laut naik -> daerah pesisir terancam banjir rob.",
+                question: "Kenaikan suhu bumi menyebabkan lapisan es di Kutub Utara dan Kutub Selatan terus mencair. Dampak lanjutan yang paling mungkin terjadi bagi kehidupan manusia di daerah pesisir adalah ....",
+                options: {
+                    a: "permukaan air laut naik sehingga mengancam wilayah pesisir dengan banjir rob",
+                    b: "air laut di seluruh dunia menjadi kering habis",
+                    c: "suhu di pantai berubah menjadi bersalju",
+                    d: "gunung-gunung menjadi semakin tinggi"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Bayangkan sejumlah besar es di kutub berubah wujud menjadi air dan mengalir ke lautan.",
+                    "Volume air laut akan bertambah banyak sehingga permukaan air laut naik.",
+                    "Akibatnya, rumah dan daratan di pinggir pantai (pesisir) terancam tenggelam atau banjir rob. Jawabannya a."
+                ]
+            },
+            {
+                id: 25,
+                type: "PG",
+                materi: "Penyebab Perubahan Iklim",
+                level: "C3",
+                indikator: "Disajikan teks soal, murid dapat memilih tindakan yang mencerminkan rasa syukur dan penjagaan alam sesuai nilai Islami dengan benar.",
+                strategi: "Rasa syukur atas nikmat alam ditunjukkan dengan tidak berlebihan (tidak israf/boros) dan mengurangi polusi udara.",
+                question: "Tindakan sehari-hari murid kelas IV yang mencerminkan rasa syukur kepada Allah SWT sekaligus membantu mencegah perubahan iklim adalah ....",
+                options: {
+                    a: "minta diantar naik sepeda motor meski jarak madrasah hanya 100 meter",
+                    b: "berjalan kaki atau bersepeda saat pergi ke tempat yang dekat serta mematikan kipas angin setelah pulang sekolah",
+                    c: "membeli makanan dengan banyak bungkus plastik lalu membuangnya sembarangan",
+                    d: "menyalakan AC dan membuka semua jendela kelas lebar-lebar"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Cari kebiasaan yang hemat energi dan tidak menghasilkan asap polusi.",
+                    "Berjalan kaki/bersepeda ke tempat dekat mengurangi asap kendaraan, dan mematikan kipas menghemat listrik (tidak mubazir/israf).",
+                    "Maka tindakan yang paling tepat adalah b."
+                ]
+            },
+
+            // --- ISIAN SINGKAT (26 - 35) ---
+            {
+                id: 26,
+                type: "ISIAN",
+                materi: "Sumber Energi",
+                level: "C1",
+                indikator: "Disajikan teks soal, murid dapat menyebutkan sumber energi terbesar di bumi yang diciptakan Allah SWT dengan benar.",
+                strategi: "Sumber energi panas dan cahaya terbesar bagi seluruh makhluk hidup di bumi adalah matahari.",
+                question: "Sumber energi panas dan cahaya terbesar di bumi yang diciptakan Allah SWT bagi seluruh makhluk hidup adalah ....",
+                formatHint: "1 kata, contoh: matahari",
+                acceptedAnswers: ["matahari", "energi matahari", "sinar matahari"],
+                answerDisplay: "matahari",
+                tutorSteps: [
+                    "Ingat benda langit yang terbit di pagi hari dan memberi panas serta cahaya ke seluruh bumi.",
+                    "Matahari adalah sumber energi utama dan terbesar bagi kehidupan di bumi.",
+                    "Jadi jawaban isiannya adalah: matahari."
+                ]
+            },
+            {
+                id: 27,
+                type: "ISIAN",
+                materi: "Bentuk Energi",
+                level: "C2",
+                indikator: "Disajikan teks soal, murid dapat menentukan perubahan energi pada alat elektronik (kipas angin) di kelas dengan benar.",
+                strategi: "Kipas angin dicolokkan ke listrik (energi listrik) lalu baling-balingnya berputar (energi gerak).",
+                question: "Saat siang hari yang panas, kipas angin di kelas dinyalakan. Pada kipas angin terjadi perubahan energi listrik menjadi energi ....",
+                formatHint: "1 kata, contoh: gerak",
+                acceptedAnswers: ["gerak", "energi gerak", "kinetik"],
+                answerDisplay: "gerak",
+                tutorSteps: [
+                    "Perhatikan soal: sudah disebutkan energi awalnya adalah energi listrik.",
+                    "Amati perubahan saat kipas menyala: baling-baling kipas berputar (bergerak) menghasilkan angin.",
+                    "Jadi energi listrik berubah menjadi energi: gerak."
+                ]
+            },
+            {
+                id: 28,
+                type: "ISIAN",
+                materi: "Transformasi Energi",
+                level: "C3",
+                indikator: "Disajikan teks soal, murid dapat mengidentifikasi perubahan energi panas pada kegiatan merapikan pakaian dengan benar.",
+                strategi: "Alat untuk merapikan pakaian kusut adalah setrika. Setrika mengubah energi listrik menjadi energi panas.",
+                question: "Kakak merapikan seragam madrasah yang kusut menggunakan setrika listrik. Alat tersebut mengubah energi listrik menjadi energi ....",
+                formatHint: "1 kata, contoh: panas",
+                acceptedAnswers: ["panas", "kalor", "energi panas"],
+                answerDisplay: "panas",
+                tutorSteps: [
+                    "Bayangkan alas logam bagian bawah setrika saat dinyalakan: rasanya menjadi sangat panas.",
+                    "Panas itulah yang membuat kain kusut menjadi licin dan rapi.",
+                    "Maka setrika mengubah energi listrik menjadi energi: panas."
+                ]
+            },
+            {
+                id: 29,
+                type: "ISIAN",
+                materi: "Transformasi Energi",
+                level: "C4",
+                indikator: "Disajikan teks soal, murid dapat menganalisis perubahan energi kimia menjadi gerak pada benda bermesin/baterai dengan benar.",
+                strategi: "Baterai dan bensin menyimpan energi kimia. Saat mobil-mobilan atau sepeda motor melaju, energi kimia berubah menjadi energi gerak.",
+                question: "Mobil-mobilan yang menggunakan baterai dapat melaju di lantai karena terjadi perubahan energi kimia menjadi energi ....",
+                formatHint: "1 kata, contoh: gerak",
+                acceptedAnswers: ["gerak", "energi gerak", "kinetik"],
+                answerDisplay: "gerak",
+                tutorSteps: [
+                    "Di dalam baterai tersimpan energi kimia (yang dialirkan ke motor kecil di dalam mainan).",
+                    "Hasil akhirnya membuat roda berputar dan mobil-mobilan melaju (berpindah tempat).",
+                    "Jadi perubahan energinya adalah energi kimia menjadi energi: gerak."
+                ]
+            },
+            {
+                id: 30,
+                type: "ISIAN",
+                materi: "Gaya Otot",
+                level: "C1",
+                indikator: "Disajikan narasi tentang membantu guru, murid dapat menentukan jenis gaya yang digunakan dengan benar.",
+                strategi: "Semua gaya yang bersumber dari tenaga tangan, kaki, atau tubuh manusia disebut gaya otot.",
+                question: "Ali membantu Ibu Guru mengangkat tumpukan buku latihan ke ruang guru. Jenis gaya yang digunakan Ali adalah gaya ....",
+                formatHint: "1 kata, contoh: otot",
+                acceptedAnswers: ["otot", "gaya otot"],
+                answerDisplay: "otot",
+                tutorSteps: [
+                    "Perhatikan siapa yang mengeluarkan tenaga: Ali mengangkat buku memakai kekuatan tangan dan tubuhnya.",
+                    "Gaya yang dihasilkan oleh tenaga otot manusia atau hewan disebut gaya otot.",
+                    "Karena sudah ada kata 'gaya' di soal, cukup isi dengan: otot."
+                ]
+            },
+            {
+                id: 31,
+                type: "ISIAN",
+                materi: "Gaya Gesek",
+                level: "C2",
+                indikator: "Disajikan deskripsi tentang bagian bawah sepatu, murid dapat menjelaskan fungsi tekstur tersebut terkait gaya dengan benar.",
+                strategi: "Permukaan beralur/kasar pada sol sepatu bertujuan MEMPERBESAR gaya gesek agar kita tidak mudah terpeleset saat berjalan/berlari.",
+                question: "Bagian bawah (sol) sepatu olahraga dibuat beralur dan kasar dengan tujuan memperbesar gaya .... agar pemakainya tidak mudah terpeleset.",
+                formatHint: "1 kata, contoh: gesek",
+                acceptedAnswers: ["gesek", "gaya gesek", "gesekan"],
+                answerDisplay: "gesek",
+                tutorSteps: [
+                    "Ingat hubungan tekstur dan gaya gesek: permukaan kasar memperbesar gaya gesek.",
+                    "Jika gaya gesek antara sepatu dan lantai besar, kaki menapak mantap dan tidak mudah tergelincir.",
+                    "Jadi kata yang tepat untuk melengkapi titik-titik adalah: gesek."
+                ]
+            },
+            {
+                id: 32,
+                type: "ISIAN",
+                materi: "Komponen Peta",
+                level: "C1",
+                indikator: "Disajikan pernyataan, murid dapat menyebutkan alat perbandingan jarak pada peta dengan benar.",
+                strategi: "Kata kunci: 'perbandingan jarak pada peta dengan jarak sebenarnya' = Skala.",
+                question: "Komponen peta yang menunjukkan perbandingan antara jarak pada peta dengan jarak sebenarnya di permukaan bumi disebut ....",
+                formatHint: "1 kata, contoh: skala",
+                acceptedAnswers: ["skala", "skala peta"],
+                answerDisplay: "skala",
+                tutorSteps: [
+                    "Perhatikan kata kuncinya: 'perbandingan antara jarak pada peta dengan jarak sebenarnya'.",
+                    "Contoh penulisannya di peta adalah 1 : 100.000.",
+                    "Komponen tersebut disebut: skala."
+                ]
+            },
+            {
+                id: 33,
+                type: "ISIAN",
+                materi: "Bentang Alam",
+                level: "C2",
+                indikator: "Disajikan narasi, murid dapat mengidentifikasi jenis bentang alam tertentu dengan benar.",
+                strategi: "Wilayah perbatasan antara daratan dan lautan yang berpasir/berkarang disebut pantai.",
+                question: "Wilayah perbatasan langsung antara daratan dan lautan yang sering dimanfaatkan sebagai tempat wisata dan tempat bersandar perahu nelayan disebut ....",
+                formatHint: "1 kata, contoh: pantai",
+                acceptedAnswers: ["pantai", "pesisir", "pesisir pantai"],
+                answerDisplay: "pantai",
+                tutorSteps: [
+                    "Tangkap kata kuncinya: 'perbatasan antara daratan dan lautan' serta 'perahu nelayan'.",
+                    "Bentang alam yang berada di tepi laut dan berbatasan dengan daratan adalah pantai.",
+                    "Jadi jawaban yang tepat adalah: pantai."
+                ]
+            },
+            {
+                id: 34,
+                type: "ISIAN",
+                materi: "Pengertian Perubahan Iklim",
+                level: "C1",
+                indikator: "Disajikan pernyataan singkat, murid dapat menyebutkan istilah kenaikan suhu rata-rata bumi dengan benar.",
+                strategi: "Kenaikan suhu rata-rata atmosfer, laut, dan daratan bumi secara menyeluruh disebut pemanasan global.",
+                question: "Peristiwa meningkatnya suhu rata-rata permukaan bumi secara menyeluruh disebut pemanasan ....",
+                formatHint: "1 kata, contoh: global",
+                acceptedAnswers: ["global", "pemanasan global"],
+                answerDisplay: "global",
+                tutorSteps: [
+                    "Ingat istilah populer dalam materi perubahan iklim untuk bumi yang makin panas secara menyeluruh.",
+                    "Istilah bahasa Indonesianya adalah 'pemanasan global' (global warming).",
+                    "Karena sudah ada kata 'pemanasan', cukup isi dengan: global."
+                ]
+            },
+            {
+                id: 35,
+                type: "ISIAN",
+                materi: "Penyebab Perubahan Iklim",
+                level: "C2",
+                indikator: "Disajikan narasi tentang aktivitas manusia, murid dapat menentukan gas yang memicu efek rumah kaca dengan benar.",
+                strategi: "Gas utama dari asap kendaraan bermotor dan pabrik yang memicu efek rumah kaca adalah karbon dioksida (CO₂).",
+                question: "Asap kendaraan bermotor dan pembakaran hutan menghasilkan gas rumah kaca utama yang memerangkap panas di atmosfer, yaitu gas ....",
+                formatHint: "contoh: karbon dioksida atau CO2",
+                acceptedAnswers: ["karbon dioksida", "karbondioksida", "co2"],
+                answerDisplay: "karbon dioksida (CO₂)",
+                tutorSteps: [
+                    "Ingat gas buangan utama dari asap knalpot kendaraan bermotor dan pembakaran hutan/batu bara.",
+                    "Gas tersebut bernama karbon dioksida (rumus kimianya CO₂).",
+                    "Jadi jawaban yang tepat adalah: karbon dioksida (atau CO2)."
+                ]
+            },
+
+            // --- URAIAN / ESSAY (36 - 40) ---
+            {
+                id: 36,
+                type: "URAIAN",
+                materi: "Bentuk Energi",
+                level: "L1 (C2)",
+                indikator: "Disajikan teks narasi tentang kegiatan di Madrasah, murid dapat mengidentifikasi perubahan energi yang terjadi pada benda tertentu dengan benar.",
+                strategi: "Baca narasi dengan teliti, garis bawahi setiap benda elektronik yang disebut, lalu tuliskan perubahan energinya satu per satu.",
+                question: "Pagi ini di Madrasah, bel listrik berbunyi tanda masuk kelas. Di dalam kelas yang agak gelap, guru menyalakan lampu neon dan kipas angin agar suasana belajar nyaman. Tuliskan perubahan bentuk energi yang terjadi pada ketiga benda tersebut!",
+                formatHint: "Sebutkan perubahan energi pada bel listrik, lampu, dan kipas angin",
+                sampleAnswer: "Perubahan bentuk energi pada ketiga benda tersebut:\n1. Bel listrik: energi listrik menjadi energi bunyi.\n2. Lampu neon: energi listrik menjadi energi cahaya (dan sedikit panas).\n3. Kipas angin: energi listrik menjadi energi gerak.",
+                checklist: [
+                    "Menuliskan bel listrik: energi listrik → energi bunyi",
+                    "Menuliskan lampu neon: energi listrik → energi cahaya",
+                    "Menuliskan kipas angin: energi listrik → energi gerak"
+                ],
+                tutorSteps: [
+                    "Daftar dulu 3 benda yang disebutkan dalam narasi: (1) bel listrik, (2) lampu neon, (3) kipas angin.",
+                    "Ketiga benda tersebut memakai listrik sebagai energi awalnya.",
+                    "Cocokkan hasil utamanya: bel → bunyi, lampu → cahaya, kipas angin → gerak. Tulis rapi dengan nomor 1, 2, dan 3."
+                ]
+            },
+            {
+                id: 37,
+                type: "URAIAN",
+                materi: "Gaya Gesek",
+                level: "C4",
+                indikator: "Disajikan tabel data tekstur permukaan benda, murid dapat menganalisis hubungan antara kekasaran permukaan dengan besar gaya gesek.",
+                strategi: "Bandingkan kolom tekstur permukaan dengan jarak luncur mobil-mobilan di tabel, lalu simpulkan pola hubungannya.",
+                tableHtml: `
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Permukaan Lintasan</th>
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Tekstur</th>
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Jarak Luncur Mobil</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">Lantai Keramik</td><td class="border border-slate-200 px-3 py-1.5">Sangat licin</td><td class="border border-slate-200 px-3 py-1.5">250 cm</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">Papan Kayu</td><td class="border border-slate-200 px-3 py-1.5">Agak kasar</td><td class="border border-slate-200 px-3 py-1.5">140 cm</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">Karpet Tebal</td><td class="border border-slate-200 px-3 py-1.5">Sangat kasar</td><td class="border border-slate-200 px-3 py-1.5">60 cm</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                question: "Berdasarkan tabel hasil percobaan di atas, jelaskan hubungan antara tingkat kekasaran permukaan dengan besar gaya gesek serta pengaruhnya terhadap jarak luncur mobil-mobilan!",
+                formatHint: "Jelaskan perbandingan permukaan kasar vs licin terhadap gaya gesek dan jaraknya",
+                sampleAnswer: "Hubungan kekasaran permukaan dengan gaya gesek:\n1. Semakin kasar permukaan suatu lintasan (seperti karpet tebal), maka gaya gesek yang dihasilkan semakin besar sehingga menghambat gerak benda dan jarak luncurnya pendek (60 cm).\n2. Sebaliknya, semakin licin permukaan lintasan (seperti lantai keramik), maka gaya gesek semakin kecil sehingga benda meluncur lebih cepat dan jauh (250 cm).",
+                checklist: [
+                    "Menjelaskan permukaan semakin kasar → gaya gesek semakin besar → gerak lambat/jarak pendek",
+                    "Menjelaskan permukaan semakin licin → gaya gesek semakin kecil → gerak cepat/jarak jauh",
+                    "Mengaitkan dengan data tabel (keramik 250 cm vs karpet 60 cm)"
+                ],
+                tutorSteps: [
+                    "Lihat baris pertama (keramik/licin): mobil meluncur paling jauh (250 cm) karena hambatan geseknya kecil.",
+                    "Lihat baris terakhir (karpet/kasar): mobil cepat berhenti (60 cm) karena gaya geseknya besar.",
+                    "Buat kesimpulan dua arah: makin kasar = gaya gesek makin besar (jarak pendek); makin licin = gaya gesek makin kecil (jarak jauh)."
+                ]
+            },
+            {
+                id: 38,
+                type: "URAIAN",
+                materi: "Dataran Rendah & Tinggi",
+                level: "L2 (C4)",
+                indikator: "Disajikan tabel, murid dapat menganalisis perbedaan komoditas pertanian berdasarkan kondisi alamnya dengan benar.",
+                strategi: "Hubungkan suhu udara di tabel dengan jenis tanaman yang cocok tumbuh di sana (padi/jagung butuh hangat; teh/wortel/kubis butuh sejuk).",
+                tableHtml: `
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Wilayah</th>
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Suhu &amp; Ketinggian</th>
+                                <th class="border border-slate-200 px-3 py-2 font-semibold">Komoditas Pertanian</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 font-medium">Dataran Rendah</td><td class="border border-slate-200 px-3 py-1.5">Hangat–panas (&lt; 200 m)</td><td class="border border-slate-200 px-3 py-1.5">Padi, jagung, tebu, kelapa</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5 font-medium">Dataran Tinggi</td><td class="border border-slate-200 px-3 py-1.5">Sejuk–dingin (&gt; 500 m)</td><td class="border border-slate-200 px-3 py-1.5">Teh, kopi, wortel, kubis, stroberi</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                question: "Berdasarkan tabel di atas, mengapa komoditas pertanian di dataran rendah berbeda dengan komoditas pertanian di dataran tinggi? Jelaskan beserta contohnya!",
+                formatHint: "Jelaskan pengaruh suhu/ketinggian dan sebutkan contoh tanamannya",
+                sampleAnswer: "Komoditas pertanian kedua wilayah berbeda karena perbedaan kondisi alam, terutama ketinggian tempat dan suhu udara:\n1. Dataran rendah bersuhu hangat hingga panas serta memiliki lahan rata dan pengairan mudah, sehingga cocok untuk tanaman seperti padi, jagung, dan tebu.\n2. Dataran tinggi bersuhu sejuk hingga dingin, sehingga cocok untuk tanaman perkebunan dan sayuran dataran tinggi seperti teh, kopi, wortel, dan kubis.",
+                checklist: [
+                    "Menyebutkan penyebab perbedaan (suhu udara dan ketinggian tempat)",
+                    "Menjelaskan kondisi & contoh komoditas dataran rendah (hangat: padi, jagung, tebu)",
+                    "Menjelaskan kondisi & contoh komoditas dataran tinggi (sejuk: teh, kopi, sayuran)"
+                ],
+                tutorSteps: [
+                    "Amati kolom ke-2 di tabel: dataran rendah suhunya hangat-panas, sedangkan dataran tinggi suhunya sejuk-dingin.",
+                    "Setiap jenis tumbuhan punya kebutuhan suhu yang berbeda agar bisa tumbuh subur.",
+                    "Tuliskan alasannya (perbedaan suhu & ketinggian) lalu sertakan contoh komoditas dari masing-masing wilayah."
+                ]
+            },
+            {
+                id: 39,
+                type: "URAIAN",
+                materi: "Peta & Arah Mata Angin",
+                level: "L3 (C6)",
+                indikator: "Disajikan teks soal, murid dapat merancang rute perjalanan yang paling efektif berdasarkan gambaran peta/denah dengan benar.",
+                strategi: "Perhatikan tanda arah Utara (U) di pojok kanan atas, cek jalan yang sedang perbaikan (hindari!), lalu sebutkan arah mata angin (Timur/Utara) dan nama jalannya secara urut.",
+                imageKey: "denah_rute",
+                question: "Perhatikan denah di atas! Rancanglah rute perjalanan yang paling efektif (aman dan lancar) dari Rumah menuju Madrasah dengan menyebutkan arah mata angin, nama jalan, serta total jarak yang ditempuh!",
+                formatHint: "Sebutkan urutan arah mata angin, nama jalan, dan total jaraknya",
+                sampleAnswer: "Rute perjalanan paling efektif dari Rumah ke Madrasah:\n1. Dari Rumah, berjalan ke arah Timur menyusuri Jl. Melati sejauh 200 m sampai di Masjid (menghindari jalur utara yang sedang perbaikan).\n2. Dari Masjid, belok ke arah Utara menyusuri Jl. Mawar sejauh 150 m.\n3. Kemudian belok ke arah Timur menyusuri Jl. Ilmu sejauh 100 m hingga tiba di Madrasah.\nTotal jarak tempuh = 200 m + 150 m + 100 m = 450 meter.",
+                checklist: [
+                    "Menghindari jalur yang sedang perbaikan",
+                    "Menyebutkan arah mata angin dengan benar (Timur → Utara → Timur)",
+                    "Menyebutkan nama jalan secara runtut (Jl. Melati → Jl. Mawar → Jl. Ilmu)",
+                    "Menghitung total jarak dengan benar (200 + 150 + 100 = 450 meter)"
+                ],
+                tutorSteps: [
+                    "Cek dulu jalur yang tidak boleh dilewati: jalur garis putus-putus langsung ke utara dari Rumah sedang perbaikan.",
+                    "Ikuti jalur abu-abu yang lancar dari Rumah: ke kanan (Timur) lewat Jl. Melati (200 m) → belok ke atas (Utara) lewat Jl. Mawar (150 m) → belok ke kanan (Timur) lewat Jl. Ilmu (100 m).",
+                    "Jumlahkan seluruh jaraknya: 200 m + 150 m + 100 m = 450 meter."
+                ]
+            },
+            {
+                id: 40,
+                type: "URAIAN",
+                materi: "Pengertian Iklim",
+                level: "C2",
+                indikator: "Disajikan narasi singkat, murid dapat menjelaskan perbedaan mendasar antara cuaca yang berubah cepat dan iklim yang bersifat jangka panjang dengan benar.",
+                strategi: "Bandingkan 2 hal utama: (1) Jangka waktunya (singkat vs sangat panjang/puluhan tahun) dan (2) Luas wilayahnya (sempit/lokal vs luas).",
+                question: "Pagi hari di Batang terasa cerah, namun saat siang tiba-tiba turun hujan deras. Sementara itu, Indonesia dikenal memiliki iklim tropis yang hangat sepanjang tahun. Jelaskan perbedaan mendasar antara cuaca dan iklim!",
+                formatHint: "Jelaskan perbedaan cuaca dan iklim dari waktu dan luas wilayahnya",
+                sampleAnswer: "Perbedaan mendasar antara cuaca dan iklim:\n1. Cuaca adalah keadaan udara pada waktu yang singkat (harian/jam) dan wilayah yang sempit, sehingga sifatnya mudah berubah dengan cepat (contoh: pagi cerah, siang hujan).\n2. Iklim adalah pola rata-rata keadaan cuaca dalam jangka waktu yang sangat panjang (sekitar 30 tahun) dan meliputi wilayah yang luas, sehingga sifatnya relatif tetap (contoh: iklim tropis di Indonesia).",
+                checklist: [
+                    "Menjelaskan cuaca: waktu singkat, wilayah sempit, dan cepat berubah",
+                    "Menjelaskan iklim: waktu jangka panjang (puluhan tahun), wilayah luas, dan relatif tetap"
+                ],
+                tutorSteps: [
+                    "Lihat contoh pada narasi: pagi cerah lalu siang hujan menunjukkan perubahan cepat dalam satu hari -> itu adalah cuaca.",
+                    "Sedangkan iklim tropis di Indonesia berlaku dalam jangka waktu sangat panjang (puluhan tahun) dan di wilayah yang luas.",
+                    "Tuliskan perbedaan keduanya dalam dua poin yang rapi agar mudah dibandingkan."
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. STATE APLIKASI & PENYIMPANAN LOKAL (LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEY = "bedah_kisi_ipas_kls4_v1";
+
+        const appState = {
+            category: "ALL",        // ALL | PG | ISIAN | URAIAN
+            activeId: 1,            // Nomor soal yang sedang dibuka
+            mastered: [],           // Daftar ID soal yang ditandai sudah paham
+            selectedPg: {},         // Pilihan PG sementara sebelum dicek
+            checkedAnswers: {},     // Hasil jawaban per ID: { value, isCorrect }
+            revealedSteps: {}       // Jumlah langkah tutor yang terbuka per ID
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.mastered)) appState.mastered = parsed.mastered;
+                if (parsed.checkedAnswers && typeof parsed.checkedAnswers === "object") {
+                    appState.checkedAnswers = parsed.checkedAnswers;
+                }
+            } catch (err) {
+                console.warn("Gagal memuat progres tersimpan:", err);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mastered: appState.mastered,
+                    checkedAnswers: appState.checkedAnswers
+                }));
+            } catch (err) {
+                console.warn("Gagal menyimpan progres:", err);
+            }
+        }
+
+        // =========================================================================
+        // 4. FUNGSI PEMBANTU (FILTER, NORMALISASI JAWABAN, TOAST)
+        // =========================================================================
+        function getFilteredQuestions() {
+            if (appState.category === "ALL") return QUESTIONS_DATA;
+            return QUESTIONS_DATA.filter(q => q.type === appState.category);
+        }
+
+        function getTypeShortLabel(type) {
+            if (type === "PG") return "Pilihan Ganda";
+            if (type === "ISIAN") return "Isian";
+            return "Uraian";
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeText(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[.,!?;:"'()]/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function isIsianCorrect(q, userValue) {
+            const cleaned = normalizeText(userValue);
+            if (!cleaned || !Array.isArray(q.acceptedAnswers)) return false;
+            return q.acceptedAnswers.some(ans => normalizeText(ans) === cleaned);
+        }
+
+        let toastTimer = null;
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-msg");
+            const iconEl = document.getElementById("toast-icon");
+            if (!toast || !msgEl || !iconEl) return;
+
+            msgEl.textContent = message;
+            iconEl.textContent = icon;
+            toast.classList.remove("hidden");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2600);
+        }
+
+        // =========================================================================
+        // 5. RENDERING PROGRES, PEMILIH NOMOR, DAN 1 SOAL AKTIF (MINIMALIS)
+        // =========================================================================
+        function updateProgressUI() {
+            const countEl = document.getElementById("progress-count");
+            if (countEl) countEl.textContent = appState.mastered.length;
+        }
+
+        function renderApp() {
+            const filtered = getFilteredQuestions();
+
+            if (filtered.length > 0 && !filtered.some(q => q.id === appState.activeId)) {
+                appState.activeId = filtered[0].id;
+            }
+
+            renderJumpSelect(filtered);
+            renderActiveQuestion(filtered);
+            updateProgressUI();
+        }
+
+        function renderJumpSelect(filtered) {
+            const selectEl = document.getElementById("jump-select");
+            if (!selectEl) return;
+
+            selectEl.innerHTML = filtered.map(q => {
+                const doneMark = appState.mastered.includes(q.id) ? " ✓" : "";
+                return `<option value="${q.id}" ${q.id === appState.activeId ? "selected" : ""}>No. ${q.id}${doneMark}</option>`;
+            }).join("");
+        }
+
+        function renderActiveQuestion(filtered) {
+            const container = document.getElementById("active-question-card");
+            if (!filtered.length) return;
+
+            const currentIndex = filtered.findIndex(q => q.id === appState.activeId);
+            const q = filtered[currentIndex] || filtered[0];
+            const prevQ = currentIndex > 0 ? filtered[currentIndex - 1] : null;
+            const nextQ = currentIndex < filtered.length - 1 ? filtered[currentIndex + 1] : null;
+
+            const isMastered = appState.mastered.includes(q.id);
+            const checkedObj = appState.checkedAnswers[q.id];
+            const revealedCount = appState.revealedSteps[q.id] || 0;
+            const totalSteps = q.tutorSteps.length;
+            const allRevealed = revealedCount >= totalSteps;
+
+            // Ilustrasi SVG (jika soal memiliki gambar/denah)
+            const imageHtml = q.imageKey && SVG_ASSETS[q.imageKey] ? `
+                <div class="mb-4 p-4 rounded-xl border border-slate-100 sketch-paper flex justify-center">
+                    ${SVG_ASSETS[q.imageKey]}
+                </div>
+            ` : "";
+
+            // Tabel Data (jika indikator mensyaratkan tabel)
+            const tableBlockHtml = q.tableHtml ? `
+                <div class="mb-4 overflow-x-auto rounded-xl border border-slate-200">
+                    ${q.tableHtml}
+                </div>
+            ` : "";
+
+            // Area Jawaban
+            let answerInputHtml = "";
+
+            if (q.type === "PG") {
+                const chosenKey = appState.selectedPg[q.id] || (checkedObj ? checkedObj.value : "");
+                const keys = ["a", "b", "c", "d"];
+                answerInputHtml = `
+                    <div class="mt-5 space-y-2">
+                        ${keys.map(k => {
+                            const isChosen = chosenKey === k;
+                            const isChecked = Boolean(checkedObj);
+                            const isKeyCorrect = k === q.answer;
+
+                            let optCls = "border-slate-200 hover:border-slate-300 hover:bg-slate-50/70 text-slate-700";
+                            let letterCls = "text-slate-400";
+                            let statusText = "";
+
+                            if (isChecked) {
+                                if (isChosen && isKeyCorrect) {
+                                    optCls = "bg-emerald-50/70 border-emerald-500 text-emerald-950 font-medium";
+                                    letterCls = "text-emerald-600";
+                                    statusText = `<span class="ml-auto text-xs font-semibold text-emerald-600">Benar</span>`;
+                                } else if (isChosen && !isKeyCorrect) {
+                                    optCls = "bg-rose-50/70 border-rose-400 text-rose-900 font-medium";
+                                    letterCls = "text-rose-500";
+                                    statusText = `<span class="ml-auto text-xs font-semibold text-rose-500">Salah</span>`;
+                                } else if (isKeyCorrect && allRevealed) {
+                                    optCls = "bg-emerald-50/40 border-emerald-400 text-emerald-900 font-medium";
+                                    letterCls = "text-emerald-600";
+                                    statusText = `<span class="ml-auto text-xs font-semibold text-emerald-600">Kunci</span>`;
+                                }
+                            } else if (isChosen) {
+                                optCls = "bg-emerald-50/60 border-emerald-500 text-emerald-950 font-medium";
+                                letterCls = "text-emerald-600";
+                            }
+
+                            return `
+                                <button onclick="pickPgOption(${q.id}, '${k}')"
+                                    class="w-full text-left px-4 py-3 rounded-xl border transition flex items-start gap-3 active:scale-[0.99] ${optCls}">
+                                    <span class="text-xs font-bold uppercase w-4 mt-0.5 shrink-0 ${letterCls}">${k}.</span>
+                                    <span class="text-sm leading-snug">${q.options[k]}</span>
+                                    ${statusText}
+                                </button>
+                            `;
+                        }).join("")}
+
+                        <div class="pt-2 flex items-center justify-between gap-3">
+                            <span class="text-xs ${checkedObj ? (checkedObj.isCorrect ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold') : 'text-slate-400'}">
+                                ${checkedObj ? (checkedObj.isCorrect ? 'Jawaban benar.' : 'Belum tepat, lihat tutor di bawah.') : 'Pilih satu jawaban.'}
+                            </span>
+                            <button onclick="checkPgAnswer(${q.id})"
+                                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition active:scale-95">
+                                Periksa
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === "ISIAN") {
+                const currentVal = checkedObj ? checkedObj.value : "";
+                answerInputHtml = `
+                    <div class="mt-5 space-y-2">
+                        <div class="flex gap-2">
+                            <input type="text" id="isian-input-${q.id}" value="${escapeHtml(currentVal)}"
+                                placeholder="Ketik jawaban... (${q.formatHint || ''})"
+                                onkeydown="if(event.key==='Enter') checkIsianAnswer(${q.id})"
+                                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            <button onclick="checkIsianAnswer(${q.id})"
+                                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition active:scale-95 shrink-0">
+                                Periksa
+                            </button>
+                        </div>
+                        ${checkedObj ? `
+                            <p class="text-xs font-semibold ${checkedObj.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${checkedObj.isCorrect ? 'Jawaban benar.' : 'Belum tepat, lihat tutor di bawah.'}
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            } else {
+                const currentVal = checkedObj ? checkedObj.value : "";
+                answerInputHtml = `
+                    <div class="mt-5 space-y-2.5">
+                        <textarea id="uraian-input-${q.id}" rows="3"
+                            placeholder="Tulis jawabanmu... (${q.formatHint || ''})"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">${escapeHtml(currentVal)}</textarea>
+                        <div class="flex justify-end">
+                            <button onclick="saveAndRevealUraian(${q.id})"
+                                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition active:scale-95">
+                                Cocokkan Jawaban
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Bagian Langkah Tutor Bertahap
+            let tutorialBody = "";
+            if (revealedCount === 0) {
+                tutorialBody = `
+                    <p class="text-xs text-slate-400">
+                        Klik <strong>Langkah 1</strong> untuk petunjuk bertahap, atau <strong>Lihat Semua</strong>.
+                    </p>
+                `;
+            } else {
+                const visibleSteps = q.tutorSteps.slice(0, revealedCount);
+                tutorialBody = `
+                    <div class="space-y-2.5 fade-in">
+                        <ol class="space-y-2">
+                            ${visibleSteps.map((step, idx) => `
+                                <li class="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed">
+                                    <span class="text-xs font-bold text-emerald-600 mt-0.5 shrink-0">${idx + 1}.</span>
+                                    <span>${step}</span>
+                                </li>
+                            `).join("")}
+                        </ol>
+
+                        ${allRevealed ? `
+                            <div class="pt-3 mt-3 border-t border-slate-100 fade-in">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-1">
+                                    ${q.type === "URAIAN" ? "Contoh Jawaban" : "Kunci Jawaban"}
+                                </div>
+                                ${q.type === "PG" ? `
+                                    <div class="text-sm font-bold text-slate-900">${q.answer.toUpperCase()}. ${q.options[q.answer]}</div>
+                                ` : q.type === "ISIAN" ? `
+                                    <div class="text-sm font-bold text-slate-900 uppercase">${q.answerDisplay}</div>
+                                ` : `
+                                    <div class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${q.sampleAnswer}</div>
+                                    <ul class="mt-2.5 space-y-1">
+                                        ${q.checklist.map(c => `<li class="text-xs text-slate-500 flex items-start gap-1.5"><span class="text-emerald-600">✓</span><span>${c}</span></li>`).join("")}
+                                    </ul>
+                                `}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // Susun Kartu Minimalis
+            container.innerHTML = `
+                <div class="fade-in">
+                    <!-- META SOAL SINGKAT -->
+                    <div class="px-5 sm:px-7 pt-5 pb-4 flex items-center justify-between gap-2">
+                        <div class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
+                            <span class="font-bold text-slate-900">No. ${q.id}</span>
+                            <span>·</span>
+                            <span>${getTypeShortLabel(q.type)}</span>
+                            <span>·</span>
+                            <span class="text-slate-400">${q.materi} (${q.level})</span>
+                        </div>
+                        <button onclick="toggleMastered(${q.id})"
+                            class="text-xs font-semibold transition shrink-0 ${isMastered ? 'text-emerald-600' : 'text-slate-400 hover:text-slate-700'}">
+                            ${isMastered ? '✓ Paham' : '○ Tandai Paham'}
+                        </button>
+                    </div>
+
+                    <!-- 1. BEDAH KISI-KISI -->
+                    <div class="px-5 sm:px-7 pb-5">
+                        <div class="border-l-2 border-emerald-500 pl-3.5 space-y-1">
+                            <p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-700">Kisi-kisi:</strong> ${q.indikator}</p>
+                            <p class="text-xs text-emerald-700 leading-relaxed"><strong>Strategi:</strong> ${q.strategi}</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. CONTOH SOAL & COBA JAWAB -->
+                    <div class="px-5 sm:px-7 py-5 border-t border-slate-100">
+                        ${imageHtml}
+                        ${tableBlockHtml}
+                        <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">${q.question}</p>
+                        ${answerInputHtml}
+                    </div>
+
+                    <!-- 3. TUTOR CARA MENGERJAKAN -->
+                    <div class="px-5 sm:px-7 py-5 border-t border-slate-100 bg-slate-50/40 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-700">Tutor Cara Mengerjakan</span>
+                            <div class="flex items-center gap-2">
+                                ${!allRevealed ? `
+                                    <button onclick="openNextStep(${q.id})"
+                                        class="px-2.5 py-1 rounded-lg border border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-700 text-xs font-semibold transition active:scale-95">
+                                        Langkah ${revealedCount + 1}
+                                    </button>
+                                ` : ''}
+                                <button onclick="toggleAllSteps(${q.id})"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold transition active:scale-95 ${allRevealed ? 'text-slate-500 hover:text-slate-800' : 'bg-slate-900 hover:bg-slate-800 text-white'}">
+                                    ${allRevealed ? 'Tutup' : 'Lihat Semua'}
+                                </button>
+                            </div>
+                        </div>
+                        ${tutorialBody}
+                    </div>
+
+                    <!-- NAVIGASI BAWAH: PREV & NEXT -->
+                    <div class="px-5 sm:px-7 py-4 border-t border-slate-100 flex items-center justify-between gap-3 bg-white">
+                        <button onclick="${prevQ ? `selectQuestion(${prevQ.id})` : ''}"
+                            ${!prevQ ? 'disabled' : ''}
+                            class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ${prevQ ? 'text-slate-600 hover:bg-slate-100 active:scale-95' : 'text-slate-300 cursor-not-allowed'}">
+                            ← Sebelumnya
+                        </button>
+
+                        <span class="text-xs text-slate-400 font-medium">${currentIndex + 1} / ${filtered.length}</span>
+
+                        <button onclick="${nextQ ? `selectQuestion(${nextQ.id})` : ''}"
+                            ${!nextQ ? 'disabled' : ''}
+                            class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition ${nextQ ? 'bg-slate-900 hover:bg-slate-800 text-white active:scale-95' : 'bg-slate-100 text-slate-300 cursor-not-allowed'}">
+                            ${nextQ ? 'Next →' : 'Selesai'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 6. HANDLER INTERAKSI PENGGUNA
+        // =========================================================================
+        window.selectQuestion = function(id) {
+            appState.activeId = Number(id);
+            renderApp();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        window.pickPgOption = function(id, key) {
+            appState.selectedPg[id] = key;
+            if (appState.checkedAnswers[id]) {
+                delete appState.checkedAnswers[id];
+            }
+            renderApp();
+        };
+
+        window.checkPgAnswer = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const chosen = appState.selectedPg[id] || (appState.checkedAnswers[id] && appState.checkedAnswers[id].value);
+            if (!chosen) {
+                showToast("Pilih huruf a, b, c, atau d dulu ya!", "✍️");
+                return;
+            }
+            const isCorrect = chosen === q.answer;
+            appState.checkedAnswers[id] = { value: chosen, isCorrect };
+            saveState();
+            renderApp();
+            showToast(isCorrect ? `Nomor ${id} Benar! Kerja bagus!` : `Nomor ${id} belum tepat, yuk buka Langkah 1!`, isCorrect ? "🎉" : "💡");
+        };
+
+        window.checkIsianAnswer = function(id) {
+            const input = document.getElementById(`isian-input-${id}`);
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) {
+                showToast("Ketik jawabanmu terlebih dahulu ya!", "✍️");
+                return;
+            }
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const isCorrect = isIsianCorrect(q, val);
+            appState.checkedAnswers[id] = { value: val, isCorrect };
+            saveState();
+            renderApp();
+            showToast(isCorrect ? `Isian Nomor ${id} Benar!` : `Belum tepat, yuk buka Langkah 1!`, isCorrect ? "🎉" : "💡");
+        };
+
+        window.saveAndRevealUraian = function(id) {
+            const textarea = document.getElementById(`uraian-input-${id}`);
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const val = textarea ? textarea.value.trim() : "";
+            appState.checkedAnswers[id] = { value: val, isCorrect: true };
+            appState.revealedSteps[id] = q.tutorSteps.length;
+            saveState();
+            renderApp();
+            showToast("Jawaban disimpan! Cocokkan dengan contoh jawaban di bawah.", "📋");
+        };
+
+        window.openNextStep = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const curr = appState.revealedSteps[id] || 0;
+            if (curr < q.tutorSteps.length) {
+                appState.revealedSteps[id] = curr + 1;
+                renderApp();
+            }
+        };
+
+        window.toggleAllSteps = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const curr = appState.revealedSteps[id] || 0;
+            appState.revealedSteps[id] = curr >= q.tutorSteps.length ? 0 : q.tutorSteps.length;
+            renderApp();
+        };
+
+        window.toggleMastered = function(id) {
+            const idx = appState.mastered.indexOf(id);
+            if (idx === -1) {
+                appState.mastered.push(id);
+                showToast(`Nomor ${id} ditandai sudah paham!`, "✅");
+            } else {
+                appState.mastered.splice(idx, 1);
+            }
+            saveState();
+            renderApp();
+        };
+
+        // =========================================================================
+        // 7. UPDATE STYLE TOMBOL FILTER & INISIALISASI
+        // =========================================================================
+        function updateFilterStyles() {
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const active = btn.dataset.cat === appState.category;
+                btn.className = active
+                    ? "cat-btn px-3 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-slate-900 text-white"
+                    : "cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60";
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadState();
+
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    appState.category = btn.dataset.cat;
+                    updateFilterStyles();
+                    renderApp();
+                });
+            });
+
+            const jumpSelect = document.getElementById("jump-select");
+            if (jumpSelect) {
+                jumpSelect.addEventListener("change", (e) => {
+                    selectQuestion(e.target.value);
+                });
+            }
+
+            const modal = document.getElementById("modal-ringkasan");
+            document.getElementById("btn-ringkasan").addEventListener("click", () => modal.classList.remove("hidden"));
+            document.getElementById("close-ringkasan").addEventListener("click", () => modal.classList.add("hidden"));
+            document.getElementById("close-ringkasan-btn").addEventListener("click", () => modal.classList.add("hidden"));
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.add("hidden");
+            });
+
+            // Navigasi Keyboard Panah Kiri / Kanan
+            document.addEventListener("keydown", (e) => {
+                const tag = document.activeElement && document.activeElement.tagName;
+                if (tag === "INPUT" || tag === "TEXTAREA") return;
+                const filtered = getFilteredQuestions();
+                const idx = filtered.findIndex(q => q.id === appState.activeId);
+                if (e.key === "ArrowRight" && idx < filtered.length - 1) {
+                    selectQuestion(filtered[idx + 1].id);
+                } else if (e.key === "ArrowLeft" && idx > 0) {
+                    selectQuestion(filtered[idx - 1].id);
+                }
+            });
+
+            updateFilterStyles();
+            renderApp();
+        });
+    </script>
+</body>
+</html>
